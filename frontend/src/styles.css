@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172338;
+  background: #f7f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.app-shell { min-height: 100vh; }
+.sidebar { position: fixed; inset: 0 auto 0 0; display: flex; width: 252px; flex-direction: column; padding: 27px 19px 18px; color: #d7dfec; background: #101b2d; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; color: white; font-size: 17px; font-weight: 750; letter-spacing: -.5px; }
+.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: #10233b; background: #8ce2c0; font-size: 18px; font-weight: 850; }
+.brand-light { color: #a7b3c5; font-weight: 500; }
+.nav-caption { margin: 49px 9px 13px; color: #74839b; font-size: 10px; font-weight: 750; letter-spacing: 1.3px; }
+.sidebar nav { display: grid; gap: 5px; }
+.nav-item { display: flex; min-height: 43px; align-items: center; gap: 12px; padding: 0 11px; border-radius: 7px; color: #aab6c8; font-size: 13px; font-weight: 550; }
+.nav-item:hover, .nav-item.active { color: white; background: #202e44; }
+.nav-item.active { box-shadow: inset 2px 0 #8ce2c0; }
+.nav-icon { width: 17px; color: #9eacc0; font-size: 17px; text-align: center; }
+.sidebar-bottom { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 13px 10px 4px; color: #9eabc0; font-size: 11px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e8ad64; }
+.status-dot.online { background: #65d8a2; }
+.status-dot.offline { background: #ea7d7d; }
+.main-content { min-height: 100vh; margin-left: 252px; }
+.topbar { display: flex; height: 72px; align-items: center; justify-content: flex-end; gap: 13px; padding: 0 5.2%; border-bottom: 1px solid #e9edf3; background: #fff; }
+.workspace-label { color: #728096; font-size: 12px; }
+.user-placeholder { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 50%; color: #355a63; background: #dff3ea; font-size: 11px; font-weight: 750; }
+.welcome { width: min(720px, 88%); margin: clamp(70px, 13vh, 132px) auto 0; }
+.eyebrow { margin: 0 0 22px; color: #648277; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+h1 { margin: 0; color: #172338; font-size: clamp(42px, 6vw, 68px); font-weight: 650; letter-spacing: -3.8px; line-height: 1.02; }
+h1 span { color: #54a78b; }
+.intro { max-width: 530px; margin: 23px 0 33px; color: #748096; font-size: 15px; line-height: 1.75; }
+.phase-card { display: flex; align-items: center; gap: 17px; padding: 20px; border: 1px solid #e7ebf0; border-radius: 12px; background: #fff; box-shadow: 0 8px 26px rgb(22 37 58 / 3%); }
+.phase-index { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #386e5b; background: #e7f5ee; font-size: 12px; font-weight: 800; }
+.phase-card strong { color: #243248; font-size: 13px; }
+.phase-card p { margin: 5px 0 0; color: #7d899a; font-size: 12px; line-height: 1.6; }
+.phase-badge { margin-left: auto; padding: 6px 8px; border-radius: 5px; color: #56816e; background: #eef7f1; font-size: 9px; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+.disclaimer { margin: 14px 0 0; color: #929cad; font-size: 11px; }
+.page-footer { margin: 100px 5.2% 25px; color: #98a2b1; font-size: 11px; }
+.page-footer span { margin: 0 5px; }
+
+@media (max-width: 720px) {
+  .sidebar { position: static; width: auto; min-height: auto; padding: 15px 17px; }
+  .sidebar .nav-caption, .sidebar nav, .sidebar-bottom { display: none; }
+  .main-content { margin-left: 0; }
+  .topbar { height: 60px; padding-inline: 6%; }
+  .welcome { width: 88%; margin-top: 74px; }
+  .phase-card { align-items: flex-start; gap: 12px; padding: 15px; }
+  .phase-badge { display: none; }
+  h1 { letter-spacing: -2.7px; }
+  .page-footer { margin-top: 75px; }
+}
