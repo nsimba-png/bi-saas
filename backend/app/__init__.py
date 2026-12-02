@@ -1,1 +1,1 @@
-"""BI SaaS API application package."""
+"""BI SaaS backend application package."""

@@ -1,29 +1,30 @@
 # BI SaaS
 
-Fondation du projet BI SaaS multi-entreprises. La Phase 1 met en place une structure séparant le frontend React/TypeScript et l'API FastAPI, avec des vérifications de santé et les bases de test. Aucune connexion Supabase ni donnée métier n'est encore intégrée.
+Fondation du projet BI SaaS multi-entreprises. La Phase 1 met en place une structure séparant le frontend React/TypeScript et l'API FastAPI, avec une vérification de santé et les bases de test. Aucune fonctionnalité métier de phase ultérieure n'est incluse.
 
 ## Structure
 
 ```text
 .
 ├── backend/                 # API Python / FastAPI
-│   ├── app/                 # Application et routes
-│   └── tests/               # Tests de l'API
-├── docs/                    # Décisions d'architecture et feuille de route
-├── frontend/                # React, TypeScript, Vite, Tailwind, Plotly
-├── index.html               # Ancien site statique conservé à ce stade
-├── script.js                # Ancien site statique conservé à ce stade
-└── styles.css               # Ancien site statique conservé à ce stade
+│   ├── app/                 # Configuration, schémas, routes et application
+│   ├── requirements.txt
+│   └── tests/
+├── docs/                    # Architecture et phases
+├── frontend/                # React, TypeScript, Vite et Tailwind CSS
+├── index.html               # Site statique existant, conservé
+├── script.js                # Site statique existant, conservé
+└── styles.css               # Site statique existant, conservé
 ```
 
-L'archive `bi-saas-starter-v1.zip` est conservée. Son contenu n'a pas été extrait ni audité dans cette phase.
+Les fichiers historiques et l'archive `bi-saas-starter-v1.zip` sont conservés. Aucun fichier existant n'a été supprimé.
 
 ## Prérequis
 
 - Node.js 20.19+ ou 22.12+ et npm
 - Python 3.11+
 
-## Lancer le frontend
+## Frontend
 
 ```bash
 cd frontend
@@ -32,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Vite sert l'application sur `http://localhost:5173`. Le client utilise `VITE_API_BASE_URL` pour déterminer l'URL de l'API; en local, la valeur par défaut est `http://localhost:8000`.
+Vite sert l'application sur `http://localhost:5173`. Configurez `VITE_API_URL` pour pointer vers la base de l'API (par défaut `http://localhost:8000`). Le frontend vérifie `GET /health`.
 
 Vérifications frontend :
 
@@ -41,25 +42,36 @@ npm run typecheck
 npm run build
 ```
 
-## Lancer l'API
+## Backend
 
 ```bash
 cd backend
 python -m venv .venv
 # Linux/macOS : source .venv/bin/activate
 # Windows : .venv\\Scripts\\activate
-python -m pip install -e '.[dev]'
+python -m pip install -r requirements.txt
+cp .env.example .env
 uvicorn app.main:app --reload --app-dir .
 ```
 
-Vérifications backend :
+Configurez `CORS_ORIGINS` avec une liste d'origines séparées par des virgules. Le point de santé `GET /health` renvoie le statut, le nom de l'application, sa version et l'environnement. Il ne vérifie pas de base de données ou de fournisseur d'identité.
+
+Vérification backend (depuis `backend/`) :
 
 ```bash
 pytest
 ```
 
-La route de diagnostic est `GET /api/v1/health`. Elle ne vérifie pas encore de base de données ou de fournisseur d'identité.
+## Cible de déploiement indicative
+
+Render, plan gratuit, région de Francfort. Le service n'a pas été créé ni déployé. Commande de démarrage prévue :
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+Définissez `CORS_ORIGINS` et `ENVIRONMENT` dans la configuration du service au moment du déploiement. N'ajoutez aucune clé ni aucun secret au dépôt.
 
 ## Phases suivantes
 
-La structure et les limites de Phase 1 sont décrites dans [`docs/architecture.md`](docs/architecture.md). Ne configurez aucun service hébergé ou payant sans autorisation explicite.
+La portée de chaque phase et la règle de validation avant de poursuivre sont décrites dans [`docs/PHASES.md`](docs/PHASES.md). La Phase 2 ne commence qu'après accord explicite.

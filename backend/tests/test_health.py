@@ -5,8 +5,13 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_health_endpoint_reports_api_process() -> None:
-    response = client.get("/api/v1/health")
+def test_health_endpoint_reports_application_metadata() -> None:
+    response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "bi-saas-api"}
+    assert response.json() == {
+        "status": "ok",
+        "app": "BI SaaS API",
+        "version": "0.1.0",
+        "environment": "development",
+    }
